@@ -22,67 +22,34 @@ https://bluebikedashboard.streamlit.app/
 This project uses the [Bike Sharing Dataset](https://www.kaggle.com/datasets/lakshmi25npathi/bike-sharing-dataset) from Kaggle. The dataset contains hourly and daily counts of rental bikes from 2011 to 2012, collected from the Capital Bikeshare system, along with corresponding weather and seasonal information. For this project, only the **daily** data is used.
 
 
-## Business Statements and the Insights
-### 1. How does the number of casual and registered users differ across the seasons?
-> ![Bike Rentals by Season](/1/image.png)
-> Bike rentals by registered users are significantly higher than those by casual users across all seasons. The highest total number of rentals for both user types occurs during the fall, followed by summer and winter. Spring records the lowest number of rentals, especially among casual users.
+## Business Statements and Key Insights
+### 1. How are bike rentals distributed between casual and registered users?
+> ![Rental Proportion](/1/image_2.png)
+> 
+> Registered users account for the majority of bike rentals, contributing 2,672,662 rentals (81.2%) out of the total 3,292,679 rentals. Meanwhile, casual users account for 620,017 rentals (18.8%). This indicates that registered users are the primary contributors to overall rental activity.
 
-### 2. How do weather conditions affect the number of bike rentals?
->![Average Bike Rentals by Weather](/1/image-1.png)
->Bike rentals, by both casual and registered users, increase during clear weather, followed by misty conditions, and tend to decrease during light rain or snow. This pattern indicates that favorable weather conditions encourage biking activity, while poor weather conditions reduce users' interest in renting and using bikes.
+### 2. How do rental patterns of casual and registered users differ between working days and non-working days?
+> ![Total Rental by Day](/1/image_3.png) ![Rental Volume by Day](/1/image_4.png)
+> 
+> Registered users demonstrate higher rental activity on working days compared to non-working days. In contrast, casual users show relatively higher rental activity on non-working days. This suggests differences in usage patterns between the two user segments. Registered users may be more likely to use the service as part of their weekday routines, while casual users may use it more frequently during weekends or holidays.
 
-### 3. Is there a difference in the number of bike rentals between weekdays and holidays over the past two years?
->![Average Bike Rentals by Day](/1/image-2.png)
->The difference in the number of bike rentals between weekdays and holidays, including weekends and public holidays, shows a noticeable gap. Interestingly, the number of rentals by casual users remains relatively consistent between weekdays and holidays. This suggests that casual users tend to use bikes for leisure activities that are not tied to a fixed work schedule. In contrast, registered users show significantly higher rental activity on weekdays compared to holidays, indicating that most registered users likely rely on bikes as a primary mode of transportation for commuting purposes.
+### 3. How does the number of bike rentals vary across different weather conditions?
+> ![Average Daily Rental by Weather](/1/image_5.png)
+> 
+> The average number of daily rentals is highest during Clear weather, at approximately 2,438 rentals per day, followed by Misty conditions at 2,018 rentals per day. Meanwhile, Light Rain/Snow records the lowest average, with approximately 902 rentals per day. This indicates that rental activity tends to be higher under favorable weather conditions and lower during less favorable weather.
 
-### 4. What is the relationship between actual temperature and perceived temperature in relation to the number of bike rentals?
->![Relationship between Temperature and Bike Rentals](/1/image-3.png)
-> There is a positive correlation between actual temperature (temp) and perceived temperature (atemp) with the number of bike rentals. 
-
-**Correlation Between `atemp` and `count`**
-
-|       | atemp  | count  |
-|-------|--------|--------|
-| atemp | 1.000  | 0.631  |
-| count | 0.631  | 1.000  |
-
-**Correlation Between `temp` and `count`**
-
-|       | temp   | count  |
-|-------|--------|--------|
-| temp  | 1.000  | 0.627  |
-| count | 0.627  | 1.000  |
-
->The data shows that bike rental counts increase as the temperature rises. Specifically, the correlation between perceived temperature (atemp) and rental count is 0.631, while the correlation between actual temperature (temp) and rental count is 0.627. These values indicate that both temperatures are moderately positively correlated with bike usage, with atemp having a slightly stronger relationship. This suggests that how comfortable users feel with the temperature may influence their decision to rent bikes more than the actual measured temperature. However, it’s also possible that extremely high temperatures could discourage biking due to discomfort.
-
-## 5. How do humidity and wind speed impact the number of bike rentals?
-
-**Relationship between Humidity and Bike Rentals**
->![Relationship between Humidity and Bike Rentals](/1/image-4.png)
-
-|          | Humidity | Count    |
-|----------|----------|----------|
-| Humidity | 1.000    | -0.1007  |
-| Count    | -0.1007  | 1.000    |
-
-**Relationship between Wind Speed and Bike Rentals**
->![Relationship between Wind Speed and Bike Rentals](/1/image-5.png)
-
-|          | Windspeed| Count    |
-|----------|----------|----------|
-| Windspeed| 1.000    | -0.2345  |
-| Count    | -0.2345  | 1.000    |
-
->Based on the visualization and correlation values, both humidity and wind speed show a weak negative relationship with the number of bike rentals. The correlation between humidity and bike rental count is -0.1007, while the correlation between wind speed and rental count is -0.2345. These values indicate a very weak negative correlation, suggesting that changes in humidity and wind speed have minimal impact on bike rental activity. The scattered pattern seen in the visualizations further supports this, showing that neither humidity nor wind speed is a key factor influencing bike rental behavior.
-
+### 4. What is the relationship between temperature, humidity, wind speed, and the number of bike rentals?
+> ![Scatter Plot Temperature](/1/image_6.png) ![Scatter Plot Humidity](/1/image_7.png)
+> ![Scatter Plot Windspeed](/1/image_8.png) ![Correlation between Weathers](/1/image_9.png)
+> 
+> Temperature shows a moderately strong positive correlation with daily bike rentals (r = 0.63), indicating that rental activity tends to increase as temperature rises. In contrast, wind speed (r = -0.23) and humidity (r = -0.10) show weak to very weak negative correlations with daily rentals. These findings suggest that temperature has the strongest linear relationship with rental activity among the three environmental variables examined. However, correlation does not imply causation, and these relationships do not account for other factors that may influence rental activity.
 
 ## Conclusion
-- The pattern of bike rentals by all users is influenced not by a single factor, but by various interrelated factors such as season, weather conditions, commuting needs, and environmental factors like humidity and wind speed.
-- There is a significant difference between the number of rentals made by registered users and casual users, with the majority of bike rentals being dominated by registered users.
-- The most notable distinction between registered and casual users lies in their rental patterns:
-    - Registered users tend to rent bikes more frequently on weekdays, with a noticeable decline during weekends.
-    - Casual users are more likely to rent bikes on weekends than on weekdays.
-
+Based on the analysis of daily bike sharing data from 2011 to 2012, several key findings can be summarized:
+1. **User Distribution**: Bike rentals are predominantly contributed by registered users, accounting for 81.2% of total rentals, while casual users contribute the remaining 18.8%.
+2. **Rental Patterns**: Casual and registered users exhibit different rental patterns across working and non-working days. Registered users show higher rental activity on working days, whereas casual users are relatively more active on non-working days.
+3. **Weather Conditions**: Daily rental activity varies across weather conditions. Clear weather records the highest average number of rentals (2,438 per day), while Light Rain/Snow records the lowest (902 per day).
+4. **Environmental Factors**: Temperature has the strongest positive linear relationship with daily rentals (r = 0.63). Meanwhile, wind speed (r = -0.23) and humidity (r = -0.10) show weak to very weak negative relationships.
 
 ## Dashboard Previews
 ![Preview Dashboard](/1/Dashboard.gif)
